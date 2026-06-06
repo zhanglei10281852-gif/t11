@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>生产趋势分析报告</title>
+
+    <style>
+        body {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        h1 {
+            color: #1976D2;
+            text-align: center;
+            border-bottom: 3px solid #1976D2;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #333;
+            border-left: 4px solid #1976D2;
+            padding-left: 10px;
+            margin-top: 30px;
+            background: #e3f2fd;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #1976D2;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f0f4ff;
+        }
+        .best {
+            background-color: #4CAF50 !important;
+            color: white !important;
+            font-weight: bold;
+        }
+        .best td {
+            color: white !important;
+            font-weight: bold;
+        }
+        .worst {
+            background-color: #FFCDD2 !important;
+            color: #c62828 !important;
+        }
+        .worst td {
+            color: #c62828 !important;
+        }
+        .warning-text {
+            color: #F44336;
+            font-weight: bold;
+        }
+        .success-text {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .warning-box {
+            background: #ffebee;
+            border: 1px solid #ef9a9a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .success-box {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .chart-container {
+            text-align: center;
+            margin: 15px 0;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .section {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .event-red {
+            background-color: #ffebee;
+        }
+        .event-orange {
+            background-color: #fff3e0;
+        }
+        .event-yellow {
+            background-color: #fffde7;
+        }
+        .suggestion-item {
+            padding: 10px;
+            margin: 8px 0;
+            border-left: 4px solid #FF9800;
+            background: #fff8e1;
+            border-radius: 4px;
+        }
+        .date-info {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            display: inline-block;
+            width: 30%;
+            margin: 1%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .metric-card .value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .metric-card .label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+    </style>
+    
+</head>
+<body>
+<h1>📈 生产趋势分析报告</h1>
+<div class="date-info">分析周期：20240613 ~ 20240615（共3天）</div>
+<div class="section">
+<h2>🏭 日产量趋势</h2>
+<div class="chart-container">
+<svg width="750" height="300" xmlns="http://www.w3.org/2000/svg">
+<style>
+.chart-title { font-size: 16px; font-weight: bold; fill: #333; font-family: Arial, sans-serif; }
+.axis-label { font-size: 12px; fill: #666; font-family: Arial, sans-serif; }
+.grid-line { stroke: #e0e0e0; stroke-width: 1; }
+.axis-line { stroke: #999; stroke-width: 1; }
+.legend-text { font-size: 11px; fill: #333; font-family: Arial, sans-serif; }
+</style>
+<text x="375.0" y="25" text-anchor="middle" class="chart-title">日产量趋势</text>
+<line x1="70" y1="250.0" x2="730" y2="250.0" class="grid-line" />
+<text x="62" y="254.0" text-anchor="end" class="axis-label">2991.0</text>
+<line x1="70" y1="208.0" x2="730" y2="208.0" class="grid-line" />
+<text x="62" y="212.0" text-anchor="end" class="axis-label">2994.2</text>
+<line x1="70" y1="166.0" x2="730" y2="166.0" class="grid-line" />
+<text x="62" y="170.0" text-anchor="end" class="axis-label">2997.4</text>
+<line x1="70" y1="124.0" x2="730" y2="124.0" class="grid-line" />
+<text x="62" y="128.0" text-anchor="end" class="axis-label">3000.6</text>
+<line x1="70" y1="82.0" x2="730" y2="82.0" class="grid-line" />
+<text x="62" y="86.0" text-anchor="end" class="axis-label">3003.8</text>
+<line x1="70" y1="40.0" x2="730" y2="40.0" class="grid-line" />
+<text x="62" y="44.0" text-anchor="end" class="axis-label">3007.0</text>
+<line x1="70" y1="40" x2="70" y2="250" class="axis-line" />
+<line x1="70" y1="250" x2="730" y2="250" class="axis-line" />
+<text x="70.0" y="270" text-anchor="middle" class="axis-label">0613</text>
+<text x="400.0" y="270" text-anchor="middle" class="axis-label">0614</text>
+<text x="730.0" y="270" text-anchor="middle" class="axis-label">0615</text>
+<text x="15" y="145.0" text-anchor="middle" class="axis-label" transform="rotate(-90, 15, 145.0)">产量 (吨)</text>
+<path d="M 70.0,240.4545454545468 L 400.0,49.5454545454532 L 730.0,157.36525640227285" fill="none" stroke="#4CAF50" stroke-width="2" />
+<circle cx="70.0" cy="240.4545454545468" r="2.5" fill="#4CAF50" />
+<circle cx="400.0" cy="49.5454545454532" r="2.5" fill="#4CAF50" />
+<circle cx="730.0" cy="157.36525640227285" r="2.5" fill="#4CAF50" />
+</svg>
+</div>
+</div>
+<div class="section">
+<h2>⚡ 吨煤耗趋势</h2>
+<div class="chart-container">
+<svg width="750" height="300" xmlns="http://www.w3.org/2000/svg">
+<style>
+.chart-title { font-size: 16px; font-weight: bold; fill: #333; font-family: Arial, sans-serif; }
+.axis-label { font-size: 12px; fill: #666; font-family: Arial, sans-serif; }
+.grid-line { stroke: #e0e0e0; stroke-width: 1; }
+.axis-line { stroke: #999; stroke-width: 1; }
+.legend-text { font-size: 11px; fill: #333; font-family: Arial, sans-serif; }
+</style>
+<text x="375.0" y="25" text-anchor="middle" class="chart-title">吨煤耗趋势</text>
+<line x1="70" y1="250.0" x2="730" y2="250.0" class="grid-line" />
+<text x="62" y="254.0" text-anchor="end" class="axis-label">0.1</text>
+<line x1="70" y1="207.9999999999987" x2="730" y2="207.9999999999987" class="grid-line" />
+<text x="62" y="211.9999999999987" text-anchor="end" class="axis-label">0.1</text>
+<line x1="70" y1="165.9999999999974" x2="730" y2="165.9999999999974" class="grid-line" />
+<text x="62" y="169.9999999999974" text-anchor="end" class="axis-label">0.1</text>
+<line x1="70" y1="124.00000000000259" x2="730" y2="124.00000000000259" class="grid-line" />
+<text x="62" y="128.0000000000026" text-anchor="end" class="axis-label">0.1</text>
+<line x1="70" y1="82.00000000000131" x2="730" y2="82.00000000000131" class="grid-line" />
+<text x="62" y="86.00000000000131" text-anchor="end" class="axis-label">0.1</text>
+<line x1="70" y1="40.0" x2="730" y2="40.0" class="grid-line" />
+<text x="62" y="44.0" text-anchor="end" class="axis-label">0.1</text>
+<line x1="70" y1="40" x2="70" y2="250" class="axis-line" />
+<line x1="70" y1="250" x2="730" y2="250" class="axis-line" />
+<text x="70.0" y="270" text-anchor="middle" class="axis-label">0613</text>
+<text x="400.0" y="270" text-anchor="middle" class="axis-label">0614</text>
+<text x="730.0" y="270" text-anchor="middle" class="axis-label">0615</text>
+<text x="15" y="145.0" text-anchor="middle" class="axis-label" transform="rotate(-90, 15, 145.0)">吨煤耗 (t/t)</text>
+<path d="M 70.0,164.23222072303037 L 400.0,49.545454545454845 L 730.0,240.45454545454515" fill="none" stroke="#FF9800" stroke-width="2" />
+<circle cx="70.0" cy="164.23222072303037" r="2.5" fill="#FF9800" />
+<circle cx="400.0" cy="49.545454545454845" r="2.5" fill="#FF9800" />
+<circle cx="730.0" cy="240.45454545454515" r="2.5" fill="#FF9800" />
+</svg>
+</div>
+</div>
+<div class="section">
+<h2>⚙️ 设备运转率趋势</h2>
+<div class="chart-container">
+<svg width="750" height="300" xmlns="http://www.w3.org/2000/svg">
+<style>
+.chart-title { font-size: 16px; font-weight: bold; fill: #333; font-family: Arial, sans-serif; }
+.axis-label { font-size: 12px; fill: #666; font-family: Arial, sans-serif; }
+.grid-line { stroke: #e0e0e0; stroke-width: 1; }
+.axis-line { stroke: #999; stroke-width: 1; }
+.legend-text { font-size: 11px; fill: #333; font-family: Arial, sans-serif; }
+</style>
+<text x="375.0" y="25" text-anchor="middle" class="chart-title">设备运转率趋势</text>
+<line x1="70" y1="250.0" x2="730" y2="250.0" class="grid-line" />
+<text x="62" y="254.0" text-anchor="end" class="axis-label">83.4</text>
+<line x1="70" y1="207.99999999999997" x2="730" y2="207.99999999999997" class="grid-line" />
+<text x="62" y="211.99999999999997" text-anchor="end" class="axis-label">86.9</text>
+<line x1="70" y1="165.99999999999994" x2="730" y2="165.99999999999994" class="grid-line" />
+<text x="62" y="169.99999999999994" text-anchor="end" class="axis-label">90.4</text>
+<line x1="70" y1="124.00000000000007" x2="730" y2="124.00000000000007" class="grid-line" />
+<text x="62" y="128.00000000000006" text-anchor="end" class="axis-label">93.8</text>
+<line x1="70" y1="82.00000000000003" x2="730" y2="82.00000000000003" class="grid-line" />
+<text x="62" y="86.00000000000003" text-anchor="end" class="axis-label">97.3</text>
+<line x1="70" y1="40.0" x2="730" y2="40.0" class="grid-line" />
+<text x="62" y="44.0" text-anchor="end" class="axis-label">100.8</text>
+<line x1="70" y1="40" x2="70" y2="250" class="axis-line" />
+<line x1="70" y1="250" x2="730" y2="250" class="axis-line" />
+<text x="70.0" y="270" text-anchor="middle" class="axis-label">0613</text>
+<text x="400.0" y="270" text-anchor="middle" class="axis-label">0614</text>
+<text x="730.0" y="270" text-anchor="middle" class="axis-label">0615</text>
+<text x="15" y="145.0" text-anchor="middle" class="axis-label" transform="rotate(-90, 15, 145.0)">运转率 (%)</text>
+<path d="M 70.0,49.54545454545462 L 400.0,49.54545454545462 L 730.0,49.54545454545462" fill="none" stroke="#9C27B0" stroke-width="2" />
+<circle cx="70.0" cy="49.54545454545462" r="2.5" fill="#9C27B0" />
+<circle cx="400.0" cy="49.54545454545462" r="2.5" fill="#9C27B0" />
+<circle cx="730.0" cy="49.54545454545462" r="2.5" fill="#9C27B0" />
+<path d="M 70.0,234.11439114391163 L 400.0,240.45454545454538 L 730.0,190.03522307950368" fill="none" stroke="#00BCD4" stroke-width="2" />
+<circle cx="70.0" cy="234.11439114391163" r="2.5" fill="#00BCD4" />
+<circle cx="400.0" cy="240.45454545454538" r="2.5" fill="#00BCD4" />
+<circle cx="730.0" cy="190.03522307950368" r="2.5" fill="#00BCD4" />
+<line x1="220.0" y1="285" x2="250.0" y2="285" stroke="#9C27B0" stroke-width="2" />
+<circle cx="235.0" cy="285" r="4" fill="#9C27B0" />
+<text x="235.0" y="301" text-anchor="middle" class="legend-text">窑运转率(%)</text>
+<line x1="550.0" y1="285" x2="580.0" y2="285" stroke="#00BCD4" stroke-width="2" />
+<circle cx="565.0" cy="285" r="4" fill="#00BCD4" />
+<text x="565.0" y="301" text-anchor="middle" class="legend-text">磨机运转率(%)</text>
+</svg>
+</div>
+</div>
+<div class="section">
+<h2>📊 月度累计产量进度</h2>
+<div class="chart-container">
+<svg width="750" height="300" xmlns="http://www.w3.org/2000/svg">
+<style>
+.chart-title { font-size: 16px; font-weight: bold; fill: #333; font-family: Arial, sans-serif; }
+.axis-label { font-size: 12px; fill: #666; font-family: Arial, sans-serif; }
+.grid-line { stroke: #e0e0e0; stroke-width: 1; }
+.axis-line { stroke: #999; stroke-width: 1; }
+.legend-text { font-size: 11px; fill: #333; font-family: Arial, sans-serif; }
+</style>
+<text x="375.0" y="25" text-anchor="middle" class="chart-title">月度累计产量进度</text>
+<line x1="70" y1="250.0" x2="730" y2="250.0" class="grid-line" />
+<text x="62" y="254.0" text-anchor="end" class="axis-label">10641.3</text>
+<line x1="70" y1="207.99999999999997" x2="730" y2="207.99999999999997" class="grid-line" />
+<text x="62" y="211.99999999999997" text-anchor="end" class="axis-label">12183.1</text>
+<line x1="70" y1="166.0" x2="730" y2="166.0" class="grid-line" />
+<text x="62" y="170.0" text-anchor="end" class="axis-label">13724.9</text>
+<line x1="70" y1="123.99999999999999" x2="730" y2="123.99999999999999" class="grid-line" />
+<text x="62" y="127.99999999999999" text-anchor="end" class="axis-label">15266.8</text>
+<line x1="70" y1="81.99999999999997" x2="730" y2="81.99999999999997" class="grid-line" />
+<text x="62" y="85.99999999999997" text-anchor="end" class="axis-label">16808.6</text>
+<line x1="70" y1="40.0" x2="730" y2="40.0" class="grid-line" />
+<text x="62" y="44.0" text-anchor="end" class="axis-label">18350.4</text>
+<line x1="70" y1="40" x2="70" y2="250" class="axis-line" />
+<line x1="70" y1="250" x2="730" y2="250" class="axis-line" />
+<text x="70.0" y="270" text-anchor="middle" class="axis-label">0613</text>
+<text x="400.0" y="270" text-anchor="middle" class="axis-label">0614</text>
+<text x="730.0" y="270" text-anchor="middle" class="axis-label">0615</text>
+<text x="15" y="145.0" text-anchor="middle" class="axis-label" transform="rotate(-90, 15, 145.0)">产量 (吨)</text>
+<path d="M 70.0,240.45454545454544 L 400.0,158.5611409257725 L 730.0,76.892198163523" fill="none" stroke="#4CAF50" stroke-width="2" />
+<circle cx="70.0" cy="240.45454545454544" r="2.5" fill="#4CAF50" />
+<circle cx="400.0" cy="158.5611409257725" r="2.5" fill="#4CAF50" />
+<circle cx="730.0" cy="76.892198163523" r="2.5" fill="#4CAF50" />
+<path d="M 70.0,49.54545454545456 L 400.0,49.54545454545456 L 730.0,49.54545454545456" fill="none" stroke="#F44336" stroke-width="2" />
+<circle cx="70.0" cy="49.54545454545456" r="2.5" fill="#F44336" />
+<circle cx="400.0" cy="49.54545454545456" r="2.5" fill="#F44336" />
+<circle cx="730.0" cy="49.54545454545456" r="2.5" fill="#F44336" />
+<line x1="220.0" y1="285" x2="250.0" y2="285" stroke="#4CAF50" stroke-width="2" />
+<circle cx="235.0" cy="285" r="4" fill="#4CAF50" />
+<text x="235.0" y="301" text-anchor="middle" class="legend-text">累计产量(吨)</text>
+<line x1="550.0" y1="285" x2="580.0" y2="285" stroke="#F44336" stroke-width="2" />
+<circle cx="565.0" cy="285" r="4" fill="#F44336" />
+<text x="565.0" y="301" text-anchor="middle" class="legend-text">月度计划(吨)</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

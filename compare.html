@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>生产数据对比报告 - 6月13日 vs 6月15日</title>
+
+    <style>
+        body {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        h1 {
+            color: #1976D2;
+            text-align: center;
+            border-bottom: 3px solid #1976D2;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #333;
+            border-left: 4px solid #1976D2;
+            padding-left: 10px;
+            margin-top: 30px;
+            background: #e3f2fd;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #1976D2;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f0f4ff;
+        }
+        .best {
+            background-color: #4CAF50 !important;
+            color: white !important;
+            font-weight: bold;
+        }
+        .best td {
+            color: white !important;
+            font-weight: bold;
+        }
+        .worst {
+            background-color: #FFCDD2 !important;
+            color: #c62828 !important;
+        }
+        .worst td {
+            color: #c62828 !important;
+        }
+        .warning-text {
+            color: #F44336;
+            font-weight: bold;
+        }
+        .success-text {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .warning-box {
+            background: #ffebee;
+            border: 1px solid #ef9a9a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .success-box {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .chart-container {
+            text-align: center;
+            margin: 15px 0;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .section {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .event-red {
+            background-color: #ffebee;
+        }
+        .event-orange {
+            background-color: #fff3e0;
+        }
+        .event-yellow {
+            background-color: #fffde7;
+        }
+        .suggestion-item {
+            padding: 10px;
+            margin: 8px 0;
+            border-left: 4px solid #FF9800;
+            background: #fff8e1;
+            border-radius: 4px;
+        }
+        .date-info {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            display: inline-block;
+            width: 30%;
+            margin: 1%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .metric-card .value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .metric-card .label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+    </style>
+    
+</head>
+<body>
+<h1>📊 生产数据对比报告</h1>
+<div class="date-info">6月13日 与 6月15日 对比</div>
+<div class="section">
+<h2>📈 关键指标对比</h2>
+<table><tr><th>指标</th><th>单位</th><th>6月13日</th><th>6月15日</th><th>变化量</th><th>变化率</th><th>趋势</th></tr><tr><td>熟料产量</td><td>吨</td><td>2991.72</td><td>2998.07</td><td><span class="success-text">+6.35</span></td><td><span class="success-text">+0.21%</span></td><td><span class="success-text">↑ 改善</span></td></tr><tr><td>水泥产量</td><td>吨</td><td>2650.62</td><td>2630.30</td><td><span class="warning-text">-20.32</span></td><td><span class="warning-text">-0.77%</span></td><td><span class="warning-text">↓ 恶化</span></td></tr><tr><td>煤耗总量</td><td>吨</td><td>443.07</td><td>443.03</td><td><span class="warning-text">-0.04</span></td><td><span class="warning-text">-0.01%</span></td><td><span class="warning-text">↓ 恶化</span></td></tr><tr><td>电耗总量</td><td>kWh</td><td>189073.00</td><td>187072.50</td><td><span class="warning-text">-2000.50</span></td><td><span class="warning-text">-1.06%</span></td><td><span class="warning-text">↓ 恶化</span></td></tr><tr><td>吨熟料煤耗</td><td>t/t</td><td>0.15</td><td>0.15</td><td><span class="success-text">-0.00</span></td><td><span class="success-text">-0.22%</span></td><td><span class="success-text">↓ 改善</span></td></tr><tr><td>吨熟料电耗</td><td>kWh/t</td><td>63.20</td><td>62.40</td><td><span class="success-text">-0.80</span></td><td><span class="success-text">-1.27%</span></td><td><span class="success-text">↓ 改善</span></td></tr><tr><td>窑运转率</td><td>%</td><td>100.00</td><td>100.00</td><td><span class="">+0.00</span></td><td><span class="">+0.00%</span></td><td><span class="">— 持平</span></td></tr><tr><td>磨机平均运转率</td><td>%</td><td>84.72</td><td>88.37</td><td><span class="success-text">+3.65</span></td><td><span class="success-text">+4.31%</span></td><td><span class="success-text">↑ 改善</span></td></tr><tr><td>日均NOx</td><td>mg/m³</td><td>250.88</td><td>278.74</td><td><span class="warning-text">+27.86</span></td><td><span class="warning-text">+11.10%</span></td><td><span class="warning-text">↑ 恶化</span></td></tr><tr><td>日均粉尘</td><td>mg/m³</td><td>17.71</td><td>17.27</td><td><span class="success-text">-0.44</span></td><td><span class="success-text">-2.47%</span></td><td><span class="success-text">↓ 改善</span></td></tr></table>
+</div>
+<div class="section">
+<h2>🔥 工况事件对比</h2>
+<table><tr><th>工况类型</th><th>事件数量</th></tr><tr><td>红窑报警</td><td>6月13日: 0次 | 6月15日: 5次 | <span class="warning-text">+5 ↑</span></td></tr></table>
+</div>
+</body>
+</html>

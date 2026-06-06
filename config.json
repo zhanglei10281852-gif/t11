@@ -1,0 +1,29 @@
+{
+    "date": "2024-06-15",
+    "shifts": {
+        "早班": [0, 8],
+        "中班": [8, 16],
+        "晚班": [16, 24]
+    },
+    "monthly_plan": 18000,
+    "cumulative_before_today": 9500,
+    "thresholds": {
+        "coal_consumption_per_ton": 0.18,
+        "power_consumption_per_ton": 75,
+        "nox_limit": 320,
+        "dust_limit": 30,
+        "red_kiln_temp": 380,
+        "shell_temp_warning": 320,
+        "kiln_speed_std": 0.3,
+        "current_std_ratio": 0.1
+    },
+    "benchmarks": {
+        "coal_per_ton": 0.145,
+        "power_per_ton": 62
+    },
+    "standard_values": {
+        "kiln_speed": 3.2,
+        "main_motor_current": 380
+    },
+    "history_dir": "./data/history"
+}
